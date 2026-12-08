@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="260" viewBox="0 0 860 260">
+  <style>
+    .bg { fill: #0b1416; }
+    .frame { fill: none; stroke: #1f8a8a; stroke-width: 2; }
+    .title { font: 700 54px 'Courier New', monospace; fill: #f2b134; letter-spacing: 6px; }
+    .sub { font: 16px 'Courier New', monospace; fill: #efe6d2; }
+    .dim { font: 13px 'Courier New', monospace; fill: #1f8a8a; }
+    .line { font: 15px 'Courier New', monospace; fill: #7fd1c7; }
+    .ok { fill: #8fd18a; }
+    .warn { fill: #f2b134; }
+    .bad { fill: #e0635a; }
+
+    .glow { animation: glow 2.4s ease-in-out infinite; }
+    @keyframes glow { 0%,100% { opacity: 1; } 50% { opacity: .72; } }
+
+    .scan { animation: scan 4s linear infinite; }
+    @keyframes scan { from { transform: translateY(-20px); } to { transform: translateY(270px); } }
+
+    .type1, .type2, .type3 { opacity: 0; animation: show 9s steps(1) infinite; }
+    .type2 { animation-delay: 1.2s; }
+    .type3 { animation-delay: 2.4s; }
+    @keyframes show { 0% { opacity: 0; } 5% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+
+    .cursor { animation: blink 1s steps(1) infinite; fill: #f2b134; }
+    @keyframes blink { 50% { opacity: 0; } }
+  </style>
+
+  <rect class="bg" width="860" height="260" rx="14"/>
+  <rect class="frame" x="8" y="8" width="844" height="244" rx="10"/>
+
+  <circle cx="30" cy="28" r="5" fill="#e0635a"/>
+  <circle cx="48" cy="28" r="5" fill="#f2b134"/>
+  <circle cx="66" cy="28" r="5" fill="#8fd18a"/>
+  <text class="dim" x="90" y="32">pentk@cyberdeck:~</text>
+
+  <text class="title glow" x="40" y="100">PENTK</text>
+  <text class="sub" x="44" y="128">headers · website · dns  —  security audit toolkit</text>
+
+  <text class="line type1" x="44" y="170">$ pentk headers example.com  <tspan class="ok">[ A  94/100 ]</tspan></text>
+  <text class="line type2" x="44" y="194">$ pentk website example.com  <tspan class="warn">[ 3 findings ]</tspan></text>
+  <text class="line type3" x="44" y="218">$ pentk dns example.com      <tspan class="bad">[ takeover? ]</tspan></text>
+  <rect class="cursor" x="44" y="226" width="10" height="4"/>
+
+  <rect class="scan" x="8" y="0" width="844" height="14" fill="#7fd1c7" opacity="0.06"/>
+</svg>
